@@ -1,0 +1,23 @@
+# GitHub Linguist attributes
+# Bu dosya GitHub'ın dil algılamasını düzeltir
+
+# HTML dosyalarını dokümantasyon olarak işaretle (dil istatistiklerinden hariç tut)
+*.html linguist-documentation
+wwwroot/** linguist-documentation
+
+# CSS dosyalarını dokümantasyon olarak işaretle
+*.css linguist-documentation
+
+# Razor dosyalarını C# olarak algıla
+*.razor linguist-language=C#
+
+# JSON dosyalarını dokümantasyon olarak işaretle
+*.json linguist-documentation
+
+# Resim dosyalarını dokümantasyon olarak işaretle
+*.png linguist-documentation
+*.jpg linguist-documentation
+*.jpeg linguist-documentation
+*.gif linguist-documentation
+*.svg linguist-documentation
+
