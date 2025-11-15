@@ -1,0 +1,301 @@
+@page "/payment"
+@using BiletRezervasyonSistemi.Models
+@using BiletRezervasyonSistemi.Components
+@using BiletRezervasyonSistemi.Services
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JS
+@inject ReservationStateService ReservationState
+@implements IDisposable
+
+<PageTitle>Ödeme - Bilet Rezervasyon Sistemi</PageTitle>
+
+<div class="payment-page">
+    <div class="payment-container">
+        @if (string.IsNullOrEmpty(ReservationState.ReservationCode))
+        {
+            <h2>Ödeme</h2>
+
+            <div class="payment-content">
+                <div class="payment-form-section">
+                    <div class="payment-form-container">
+                        <h3>Ödeme Bilgileri</h3>
+                        
+                        <EditForm Model="@paymentInfo" OnValidSubmit="HandlePaymentSubmit" OnInvalidSubmit="HandleInvalidSubmit">
+                            <DataAnnotationsValidator />
+                            
+                            <div class="form-group">
+                                <label for="cardName">Kart Üzerindeki İsim <span class="required">*</span></label>
+                                <InputText id="cardName" @bind-Value="paymentInfo.CardHolderName" class="form-control" placeholder="Ad Soyad" />
+                                <ValidationMessage For="@(() => paymentInfo.CardHolderName)" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cardNumber">Kart Numarası <span class="required">*</span></label>
+                                <InputText id="cardNumber" @bind-Value="paymentInfo.CardNumber" class="form-control" maxlength="19" placeholder="1234 5678 9012 3456" />
+                                <ValidationMessage For="@(() => paymentInfo.CardNumber)" />
+                                <small class="form-text">16 haneli kart numarası</small>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiryDate">Son Kullanma Tarihi <span class="required">*</span></label>
+                                    <InputText id="expiryDate" @bind-Value="paymentInfo.ExpiryDate" class="form-control" maxlength="5" placeholder="MM/YY" />
+                                    <ValidationMessage For="@(() => paymentInfo.ExpiryDate)" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cvv">CVV <span class="required">*</span></label>
+                                    <InputText id="cvv" @bind-Value="paymentInfo.CVV" class="form-control" maxlength="3" placeholder="123" />
+                                    <ValidationMessage For="@(() => paymentInfo.CVV)" />
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-pay" disabled="@isProcessing">
+                                    @if (isProcessing)
+                                    {
+                                        <span>Ödeme Yapılıyor...</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Ödemeyi Tamamla</span>
+                                    }
+                                </button>
+                                <button type="button" class="btn-cancel" @onclick="GoBack">
+                                    Geri Dön
+                                </button>
+                            </div>
+                        </EditForm>
+                    </div>
+                </div>
+
+                <div class="payment-summary-section">
+                    <div class="summary-card">
+                        <h3>Rezervasyon Özeti</h3>
+                        
+                        @if (ReservationState.SelectedTrip != null)
+                        {
+                            <div class="summary-item">
+                                <span class="label">Güzergah:</span>
+                                <span class="value">@ReservationState.SelectedTrip.KalkisSehri → @ReservationState.SelectedTrip.VarisSehri</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Tarih:</span>
+                                <span class="value">@ReservationState.SelectedTrip.KalkisZamani.ToString("dd.MM.yyyy HH:mm")</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Koltuklar:</span>
+                                <span class="value">@string.Join(", ", ReservationState.SelectedSeats.Select(s => s.SeatNumber))</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Yolcu Sayısı:</span>
+                                <span class="value">@ReservationState.SelectedSeats.Count</span>
+                            </div>
+                            <div class="summary-item total">
+                                <span class="label">Toplam Tutar:</span>
+                                <span class="value">@GetTotalAmount().ToString("N2") ₺</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="success-container">
+                <div class="success-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <h3>Rezervasyon Başarıyla Tamamlandı!</h3>
+                
+                <div class="reservation-code-box">
+                    <p class="code-label">Rezervasyon Kodu (PNR):</p>
+                    <div class="code-value">@ReservationState.ReservationCode</div>
+                    <button class="btn-copy" @onclick="CopyReservationCode" title="Kodu Kopyala">
+                        Kopyala
+                    </button>
+                </div>
+
+                <div class="reservation-details">
+                    <h4>Rezervasyon Detayları</h4>
+                    <div class="detail-item passengers-list">
+                        <span class="detail-label">Yolcular:</span>
+                        <div class="detail-value passengers">
+                            @foreach (var seat in ReservationState.SelectedSeats.OrderBy(s => s.SeatNumber))
+                            {
+                                <div class="passenger-item">
+                                    <strong>Koltuk @seat.SeatNumber:</strong> 
+                                    @if (seat.Passenger != null && !string.IsNullOrWhiteSpace(seat.Passenger.Ad))
+                                    {
+                                        <span>@seat.Passenger.Ad @seat.Passenger.Soyad</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Bilgi girilmedi</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Güzergah:</span>
+                        <span class="detail-value">@ReservationState.SelectedTrip?.KalkisSehri → @ReservationState.SelectedTrip?.VarisSehri</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Tarih:</span>
+                        <span class="detail-value">@ReservationState.SelectedTrip?.KalkisZamani.ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Koltuklar:</span>
+                        <span class="detail-value">@string.Join(", ", ReservationState.SelectedSeats.Select(s => s.SeatNumber))</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Toplam Tutar:</span>
+                        <span class="detail-value">@GetTotalAmount().ToString("N2") ₺</span>
+                    </div>
+                </div>
+
+                <div class="success-actions">
+                    <button class="btn-primary" @onclick="GoToHome">
+                        Ana Sayfaya Dön
+                    </button>
+                    <button class="btn-secondary" @onclick="PrintReservation">
+                        Yazdır
+                    </button>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Önemli:</strong> Rezervasyon kodunuzu not edin. Bu kod ile rezervasyonunuzu sorgulayabilirsiniz.</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private PaymentInfo paymentInfo = new();
+    private bool isProcessing = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ReservationState.LoadStateAsync();
+        
+        // Eğer formlar tamamlanmamışsa checkout'a yönlendir
+        if (ReservationState.SelectedSeats == null || 
+            !ReservationState.SelectedSeats.Any() ||
+            ReservationState.SelectedSeats.Any(s => 
+                s.Passenger == null || 
+                string.IsNullOrWhiteSpace(s.Passenger.Ad) || 
+                string.IsNullOrWhiteSpace(s.Passenger.Soyad)))
+        {
+            NavigationManager.NavigateTo("/checkout");
+            return;
+        }
+
+        StateHasChanged();
+    }
+
+    private async Task HandlePaymentSubmit()
+    {
+        isProcessing = true;
+        try
+        {
+            // Ödeme simülasyonu (2 saniye bekle)
+            await Task.Delay(2000);
+
+            // Rezervasyon kodu üret ve kaydet
+            var code = GenerateReservationCode();
+            await ReservationState.SetReservationCodeAsync(code);
+
+            // Seçilen koltukları bu sefer için rezerve et
+            if (ReservationState.SelectedTrip != null && ReservationState.SelectedSeats.Any())
+            {
+                await ReservationState.ReserveSeatsForTripAsync(
+                    ReservationState.SelectedTrip.Id, 
+                    ReservationState.SelectedSeats);
+            }
+
+            StateHasChanged();
+        }
+        finally
+        {
+            isProcessing = false;
+        }
+    }
+
+    private void HandleInvalidSubmit()
+    {
+        Console.WriteLine("Ödeme formu geçersiz. Lütfen tüm alanları kontrol edin.");
+    }
+
+    private string GenerateReservationCode()
+    {
+        var now = DateTime.Now;
+        var random = new Random();
+        var randomPart = random.Next(1000, 9999);
+        return $"PNR-{now:yyyyMMdd}-{randomPart}";
+    }
+
+    private decimal GetTotalAmount()
+    {
+        if (ReservationState.SelectedTrip == null || !ReservationState.SelectedSeats.Any())
+            return 0;
+        
+        return ReservationState.SelectedTrip.Fiyat * ReservationState.SelectedSeats.Count;
+    }
+
+    private async Task CopyReservationCode()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", ReservationState.ReservationCode);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Kopyalama hatası: {ex.Message}");
+        }
+    }
+
+    private void GoBack()
+    {
+        NavigationManager.NavigateTo("/checkout");
+    }
+
+    private void GoToHome()
+    {
+        NavigationManager.NavigateTo("/");
+    }
+
+    private void PrintReservation()
+    {
+        JS.InvokeVoidAsync("window.print");
+    }
+
+    public void Dispose()
+    {
+        // Cleanup if needed
+    }
+
+    private class PaymentInfo
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Kart üzerindeki isim zorunludur.")]
+        [System.ComponentModel.DataAnnotations.StringLength(50, MinimumLength = 3, ErrorMessage = "İsim 3-50 karakter arasında olmalıdır.")]
+        public string CardHolderName { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Kart numarası zorunludur.")]
+        [System.ComponentModel.DataAnnotations.RegularExpression(@"^\d{4}\s?\d{4}\s?\d{4}\s?\d{4}$", ErrorMessage = "Geçerli bir kart numarası giriniz.")]
+        public string CardNumber { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Son kullanma tarihi zorunludur.")]
+        [System.ComponentModel.DataAnnotations.RegularExpression(@"^(0[1-9]|1[0-2])\/\d{2}$", ErrorMessage = "MM/YY formatında giriniz.")]
+        public string ExpiryDate { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "CVV zorunludur.")]
+        [System.ComponentModel.DataAnnotations.RegularExpression(@"^\d{3}$", ErrorMessage = "CVV 3 haneli olmalıdır.")]
+        public string CVV { get; set; } = string.Empty;
+    }
+}
+

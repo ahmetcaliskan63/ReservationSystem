@@ -1,0 +1,503 @@
+[
+  {
+    "id": "1",
+    "firma": "Kamil Koç",
+    "kalkisSehri": "İstanbul",
+    "varisSehri": "Ankara",
+    "kalkisZamani": "2025-11-05T08:00:00",
+    "fiyat": 450,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "2",
+    "firma": "Metro Turizm",
+    "kalkisSehri": "İzmir",
+    "varisSehri": "Bursa",
+    "kalkisZamani": "2025-11-05T14:30:00",
+    "fiyat": 380,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "3",
+    "firma": "Pamukkale Turizm",
+    "kalkisSehri": "Ankara",
+    "varisSehri": "Antalya",
+    "kalkisZamani": "2025-11-05T22:00:00",
+    "fiyat": 520,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "4",
+    "firma": "Lüks Artvin",
+    "kalkisSehri": "Trabzon",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T20:00:00",
+    "fiyat": 580,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "5",
+    "firma": "Nilüfer Turizm",
+    "kalkisSehri": "Bursa",
+    "varisSehri": "İzmir",
+    "kalkisZamani": "2025-11-05T10:00:00",
+    "fiyat": 320,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "6",
+    "firma": "Varan Turizm",
+    "kalkisSehri": "İstanbul",
+    "varisSehri": "Konya",
+    "kalkisZamani": "2025-11-05T16:00:00",
+    "fiyat": 480,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "7",
+    "firma": "Alpar Turizm",
+    "kalkisSehri": "Ankara",
+    "varisSehri": "İzmir",
+    "kalkisZamani": "2025-11-05T12:00:00",
+    "fiyat": 420,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "8",
+    "firma": "Ben Turizm",
+    "kalkisSehri": "Adana",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T18:00:00",
+    "fiyat": 550,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "9",
+    "firma": "Özkaymak Turizm",
+    "kalkisSehri": "Samsun",
+    "varisSehri": "Ankara",
+    "kalkisZamani": "2025-11-05T09:00:00",
+    "fiyat": 380,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "10",
+    "firma": "Kamil Koç",
+    "kalkisSehri": "Antalya",
+    "varisSehri": "İzmir",
+    "kalkisZamani": "2025-11-05T11:00:00",
+    "fiyat": 450,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "11",
+    "firma": "Metro Turizm",
+    "kalkisSehri": "Gaziantep",
+    "varisSehri": "Ankara",
+    "kalkisZamani": "2025-11-05T19:00:00",
+    "fiyat": 490,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "12",
+    "firma": "Pamukkale Turizm",
+    "kalkisSehri": "Denizli",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T13:00:00",
+    "fiyat": 480,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "13",
+    "firma": "Lüks Artvin",
+    "kalkisSehri": "Erzurum",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T17:00:00",
+    "fiyat": 620,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "14",
+    "firma": "Nilüfer Turizm",
+    "kalkisSehri": "Eskişehir",
+    "varisSehri": "Bursa",
+    "kalkisZamani": "2025-11-05T08:30:00",
+    "fiyat": 280,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "15",
+    "firma": "Varan Turizm",
+    "kalkisSehri": "Kayseri",
+    "varisSehri": "Ankara",
+    "kalkisZamani": "2025-11-05T10:30:00",
+    "fiyat": 350,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "16",
+    "firma": "Alpar Turizm",
+    "kalkisSehri": "Mersin",
+    "varisSehri": "Adana",
+    "kalkisZamani": "2025-11-05T07:00:00",
+    "fiyat": 200,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "17",
+    "firma": "Ben Turizm",
+    "kalkisSehri": "Muğla",
+    "varisSehri": "İzmir",
+    "kalkisZamani": "2025-11-05T15:00:00",
+    "fiyat": 320,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "18",
+    "firma": "Özkaymak Turizm",
+    "kalkisSehri": "Ordu",
+    "varisSehri": "Trabzon",
+    "kalkisZamani": "2025-11-05T09:30:00",
+    "fiyat": 180,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "19",
+    "firma": "Kamil Koç",
+    "kalkisSehri": "Balıkesir",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T11:30:00",
+    "fiyat": 350,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "20",
+    "firma": "Metro Turizm",
+    "kalkisSehri": "Şanlıurfa",
+    "varisSehri": "Gaziantep",
+    "kalkisZamani": "2025-11-05T14:00:00",
+    "fiyat": 250,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "21",
+    "firma": "Pamukkale Turizm",
+    "kalkisSehri": "Aydın",
+    "varisSehri": "İzmir",
+    "kalkisZamani": "2025-11-05T08:00:00",
+    "fiyat": 180,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "22",
+    "firma": "Lüks Artvin",
+    "kalkisSehri": "Rize",
+    "varisSehri": "Trabzon",
+    "kalkisZamani": "2025-11-05T10:00:00",
+    "fiyat": 150,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "23",
+    "firma": "Nilüfer Turizm",
+    "kalkisSehri": "Manisa",
+    "varisSehri": "İzmir",
+    "kalkisZamani": "2025-11-05T12:00:00",
+    "fiyat": 200,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "24",
+    "firma": "Varan Turizm",
+    "kalkisSehri": "Diyarbakır",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T21:00:00",
+    "fiyat": 650,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "25",
+    "firma": "Alpar Turizm",
+    "kalkisSehri": "Çanakkale",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T13:30:00",
+    "fiyat": 380,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "26",
+    "firma": "Ben Turizm",
+    "kalkisSehri": "Malatya",
+    "varisSehri": "Ankara",
+    "kalkisZamani": "2025-11-05T15:30:00",
+    "fiyat": 420,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "27",
+    "firma": "Özkaymak Turizm",
+    "kalkisSehri": "Giresun",
+    "varisSehri": "Samsun",
+    "kalkisZamani": "2025-11-05T09:00:00",
+    "fiyat": 220,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "28",
+    "firma": "Kamil Koç",
+    "kalkisSehri": "Tekirdağ",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T10:30:00",
+    "fiyat": 300,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "29",
+    "firma": "Metro Turizm",
+    "kalkisSehri": "Hatay",
+    "varisSehri": "Adana",
+    "kalkisZamani": "2025-11-05T11:00:00",
+    "fiyat": 180,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "30",
+    "firma": "Pamukkale Turizm",
+    "kalkisSehri": "Burdur",
+    "varisSehri": "Antalya",
+    "kalkisZamani": "2025-11-05T08:00:00",
+    "fiyat": 150,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "31",
+    "firma": "Lüks Artvin",
+    "kalkisSehri": "Artvin",
+    "varisSehri": "Trabzon",
+    "kalkisZamani": "2025-11-05T16:00:00",
+    "fiyat": 280,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "32",
+    "firma": "Nilüfer Turizm",
+    "kalkisSehri": "Kocaeli",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T07:30:00",
+    "fiyat": 250,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "33",
+    "firma": "Varan Turizm",
+    "kalkisSehri": "Van",
+    "varisSehri": "Ankara",
+    "kalkisZamani": "2025-11-05T20:00:00",
+    "fiyat": 680,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "34",
+    "firma": "Alpar Turizm",
+    "kalkisSehri": "Sakarya",
+    "varisSehri": "Bursa",
+    "kalkisZamani": "2025-11-05T09:00:00",
+    "fiyat": 200,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "35",
+    "firma": "Ben Turizm",
+    "kalkisSehri": "Elazığ",
+    "varisSehri": "Malatya",
+    "kalkisZamani": "2025-11-05T12:30:00",
+    "fiyat": 180,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "36",
+    "firma": "Özkaymak Turizm",
+    "kalkisSehri": "Zonguldak",
+    "varisSehri": "Ankara",
+    "kalkisZamani": "2025-11-05T14:00:00",
+    "fiyat": 320,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "37",
+    "firma": "Kamil Koç",
+    "kalkisSehri": "Edirne",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T11:00:00",
+    "fiyat": 380,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "38",
+    "firma": "Metro Turizm",
+    "kalkisSehri": "Mardin",
+    "varisSehri": "Diyarbakır",
+    "kalkisZamani": "2025-11-05T10:00:00",
+    "fiyat": 200,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "39",
+    "firma": "Pamukkale Turizm",
+    "kalkisSehri": "Isparta",
+    "varisSehri": "Antalya",
+    "kalkisZamani": "2025-11-05T13:00:00",
+    "fiyat": 180,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "40",
+    "firma": "Lüks Artvin",
+    "kalkisSehri": "Kastamonu",
+    "varisSehri": "Ankara",
+    "kalkisZamani": "2025-11-05T15:00:00",
+    "fiyat": 320,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "41",
+    "firma": "Nilüfer Turizm",
+    "kalkisSehri": "Sinop",
+    "varisSehri": "Samsun",
+    "kalkisZamani": "2025-11-05T08:00:00",
+    "fiyat": 200,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "42",
+    "firma": "Varan Turizm",
+    "kalkisSehri": "Kahramanmaraş",
+    "varisSehri": "Adana",
+    "kalkisZamani": "2025-11-05T10:30:00",
+    "fiyat": 220,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "43",
+    "firma": "Alpar Turizm",
+    "kalkisSehri": "Bolu",
+    "varisSehri": "Ankara",
+    "kalkisZamani": "2025-11-05T09:30:00",
+    "fiyat": 280,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "44",
+    "firma": "Ben Turizm",
+    "kalkisSehri": "Kars",
+    "varisSehri": "Erzurum",
+    "kalkisZamani": "2025-11-05T12:00:00",
+    "fiyat": 250,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "45",
+    "firma": "Özkaymak Turizm",
+    "kalkisSehri": "Afyonkarahisar",
+    "varisSehri": "İzmir",
+    "kalkisZamani": "2025-11-05T14:30:00",
+    "fiyat": 320,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "46",
+    "firma": "Kamil Koç",
+    "kalkisSehri": "Uşak",
+    "varisSehri": "İzmir",
+    "kalkisZamani": "2025-11-05T11:00:00",
+    "fiyat": 280,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "47",
+    "firma": "Metro Turizm",
+    "kalkisSehri": "Batman",
+    "varisSehri": "Diyarbakır",
+    "kalkisZamani": "2025-11-05T09:00:00",
+    "fiyat": 180,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "48",
+    "firma": "Pamukkale Turizm",
+    "kalkisSehri": "Yalova",
+    "varisSehri": "İstanbul",
+    "kalkisZamani": "2025-11-05T08:30:00",
+    "fiyat": 300,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  },
+  {
+    "id": "49",
+    "firma": "Lüks Artvin",
+    "kalkisSehri": "Bitlis",
+    "varisSehri": "Van",
+    "kalkisZamani": "2025-11-05T13:00:00",
+    "fiyat": 200,
+    "otobusTipi": "2+1",
+    "koltukSayisi": 36
+  },
+  {
+    "id": "50",
+    "firma": "Nilüfer Turizm",
+    "kalkisSehri": "Osmaniye",
+    "varisSehri": "Adana",
+    "kalkisZamani": "2025-11-05T10:00:00",
+    "fiyat": 150,
+    "otobusTipi": "2+2",
+    "koltukSayisi": 40
+  }
+]
+

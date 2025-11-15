@@ -1,0 +1,111 @@
+@using BiletRezervasyonSistemi.Models
+
+<div class="booking-summary-container">
+    <h4>Rezervasyon Özeti</h4>
+    
+    @if (Trip == null)
+    {
+        <div class="no-trip-message">
+            <p>Lütfen bir sefer seçin.</p>
+        </div>
+    }
+    else
+    {
+        <div class="trip-info">
+            <div class="info-row">
+                <span class="label">Firma:</span>
+                <span class="value">@Trip.Firma</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Güzergah:</span>
+                <span class="value">@Trip.KalkisSehri → @Trip.VarisSehri</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Tarih & Saat:</span>
+                <span class="value">@Trip.KalkisZamani.ToString("dd.MM.yyyy HH:mm")</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Otobüs Tipi:</span>
+                <span class="value">@Trip.OtobusTipi</span>
+            </div>
+        </div>
+
+        <div class="seats-section">
+            <h5>Seçilen Koltuklar</h5>
+            @if (SelectedSeats == null || !SelectedSeats.Any())
+            {
+                <div class="no-seats-message">
+                    <p>Henüz koltuk seçilmedi.</p>
+                </div>
+            }
+            else
+            {
+                <div class="selected-seats-list">
+                    @foreach (var seat in SelectedSeats.OrderBy(s => s.SeatNumber))
+                    {
+                        <div class="seat-badge">
+                            @seat.SeatNumber
+                        </div>
+                    }
+                </div>
+                <div class="seat-count">
+                    <strong>Toplam Koltuk Sayısı:</strong> @SelectedSeats.Count
+                </div>
+            }
+        </div>
+
+        <div class="pricing-section">
+            <div class="price-row">
+                <span class="label">Birim Fiyat:</span>
+                <span class="value">@Trip.Fiyat.ToString("N2") ₺</span>
+            </div>
+            <div class="price-row">
+                <span class="label">Koltuk Sayısı:</span>
+                <span class="value">@SeatCount</span>
+            </div>
+            <div class="price-row total">
+                <span class="label">Toplam Tutar:</span>
+                <span class="value">@TotalAmount.ToString("N2") ₺</span>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public Trip? Trip { get; set; }
+
+    [Parameter]
+    public List<Seat>? SelectedSeats { get; set; }
+
+    [Parameter]
+    public EventCallback OnReserve { get; set; }
+
+    private int SeatCount => SelectedSeats?.Count ?? 0;
+    
+    private decimal TotalAmount
+    {
+        get
+        {
+            if (Trip == null || SelectedSeats == null || !SelectedSeats.Any())
+                return 0;
+            
+            return Trip.Fiyat * SelectedSeats.Count;
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        // Parametreler değiştiğinde otomatik güncelleme
+        StateHasChanged();
+    }
+
+    private async Task OnReserveClick()
+    {
+        if (OnReserve.HasDelegate)
+        {
+            await OnReserve.InvokeAsync();
+        }
+    }
+}
+

@@ -1,0 +1,266 @@
+@page "/checkout"
+@using BiletRezervasyonSistemi.Models
+@using BiletRezervasyonSistemi.Components
+@using BiletRezervasyonSistemi.Services
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JS
+@inject ReservationStateService ReservationState
+@implements IDisposable
+
+<PageTitle>Ödeme - Bilet Rezervasyon Sistemi</PageTitle>
+
+<div class="checkout-page">
+    <div class="checkout-container">
+        <h2>Ödeme ve Rezervasyon</h2>
+
+        @if (string.IsNullOrEmpty(ReservationState.ReservationCode))
+        {
+            <div class="checkout-content">
+                @if (ReservationState.SelectedTrip != null)
+                {
+                    <div class="seat-map-section">
+                        <SeatMap 
+                            OtobusTipi="@ReservationState.SelectedTrip.OtobusTipi"
+                            KoltukSayisi="@ReservationState.SelectedTrip.KoltukSayisi"
+                            OccupiedSeats="@GetOccupiedSeats()"
+                            ExistingSelectedSeats="@ReservationState.SelectedSeats"
+                            OnSeatsSelected="HandleSeatsSelected"
+                            OnAllFormsCompleted="HandleAllFormsCompleted" />
+                    </div>
+                }
+                
+                <div class="summary-section">
+                    <BookingSummary 
+                        Trip="@ReservationState.SelectedTrip"
+                        SelectedSeats="@ReservationState.SelectedSeats"
+                        OnReserve="HandleReservation" />
+                    
+                    @if (CanProceedToPayment())
+                    {
+                        <div class="payment-button-section">
+                            <button class="btn-payment" @onclick="GoToPayment">
+                                Ödemeye Geç
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="success-container">
+                <div class="success-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <h3>Rezervasyonunuz Başarıyla Tamamlandı!</h3>
+                
+                <div class="reservation-code-box">
+                    <p class="code-label">Rezervasyon Kodu (PNR):</p>
+                    <div class="code-value">@ReservationState.ReservationCode</div>
+                    <button class="btn-copy" @onclick="CopyReservationCode" title="Kodu Kopyala">
+                        Kopyala
+                    </button>
+                </div>
+
+                <div class="reservation-details">
+                    <h4>Rezervasyon Detayları</h4>
+                    <div class="detail-item passengers-list">
+                        <span class="detail-label">Yolcular:</span>
+                        <div class="detail-value passengers">
+                            @foreach (var seat in ReservationState.SelectedSeats.OrderBy(s => s.SeatNumber))
+                            {
+                                <div class="passenger-item">
+                                    <strong>Koltuk @seat.SeatNumber:</strong> 
+                                    @if (seat.Passenger != null && !string.IsNullOrWhiteSpace(seat.Passenger.Ad))
+                                    {
+                                        <span>@seat.Passenger.Ad @seat.Passenger.Soyad</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Bilgi girilmedi</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Güzergah:</span>
+                        <span class="detail-value">@ReservationState.SelectedTrip?.KalkisSehri → @ReservationState.SelectedTrip?.VarisSehri</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Tarih:</span>
+                        <span class="detail-value">@ReservationState.SelectedTrip?.KalkisZamani.ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Koltuklar:</span>
+                        <span class="detail-value">@string.Join(", ", ReservationState.SelectedSeats.Select(s => s.SeatNumber))</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Toplam Tutar:</span>
+                        <span class="detail-value">@GetTotalAmount().ToString("N2") ₺</span>
+                    </div>
+                </div>
+
+                <div class="success-actions">
+                    <button class="btn-primary" @onclick="GoToHome">
+                        Ana Sayfaya Dön
+                    </button>
+                    <button class="btn-secondary" @onclick="PrintReservation">
+                        Yazdır
+                    </button>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Önemli:</strong> Rezervasyon kodunuzu not edin. Bu kod ile rezervasyonunuzu sorgulayabilirsiniz.</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    [SupplyParameterFromQuery]
+    public string? TripId { get; set; }
+
+    private List<int> _occupiedSeats = new();
+    private List<int> _reservedSeats = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // LocalStorage'dan verileri yükle
+        await ReservationState.LoadStateAsync();
+        
+        // State değişikliklerini dinle
+        ReservationState.StateChanged += OnStateChanged;
+        
+        // Sefer seçildiyse daha önce rezerve edilmiş koltukları yükle
+        if (ReservationState.SelectedTrip != null)
+        {
+            await LoadReservedSeats();
+        }
+        
+        StateHasChanged();
+    }
+
+    private void OnStateChanged()
+    {
+        InvokeAsync(async () =>
+        {
+            // Sefer değiştiyse rezerve koltukları yeniden yükle
+            if (ReservationState.SelectedTrip != null)
+            {
+                await LoadReservedSeats();
+            }
+            StateHasChanged();
+        });
+    }
+
+    private async Task LoadReservedSeats()
+    {
+        if (ReservationState.SelectedTrip != null)
+        {
+            _reservedSeats = await ReservationState.GetReservedSeatsForTripAsync(ReservationState.SelectedTrip.Id);
+            _occupiedSeats = _reservedSeats.ToList();
+        }
+    }
+
+    private Task HandleReservation()
+    {
+        // Bu metod artık kullanılmıyor - yolcu formları zaten SeatMap içinde görünüyor
+        // Formlar tamamlandığında "Ödemeye Geç" butonu otomatik görünecek
+        // Bu metod BookingSummary'deki "Rezervasyon Yap" butonu için çağrılıyor ama gereksiz
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    private string GenerateReservationCode()
+    {
+        // PNR formatında rastgele kod üret
+        var now = DateTime.Now;
+        var random = new Random();
+        var randomPart = random.Next(1000, 9999);
+        
+        // PNR formatı
+        return $"PNR-{now:yyyyMMdd}-{randomPart}";
+    }
+
+    private decimal GetTotalAmount()
+    {
+        if (ReservationState.SelectedTrip == null || !ReservationState.SelectedSeats.Any())
+            return 0;
+        
+        return ReservationState.SelectedTrip.Fiyat * ReservationState.SelectedSeats.Count;
+    }
+
+    private async Task CopyReservationCode()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", ReservationState.ReservationCode);
+            // Kopyalama başarılı mesajı gösterilebilir
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Kopyalama hatası: {ex.Message}");
+        }
+    }
+
+    private void GoToHome()
+    {
+        NavigationManager.NavigateTo("/");
+    }
+
+    private void PrintReservation()
+    {
+        JS.InvokeVoidAsync("window.print");
+    }
+
+    private async Task HandleSeatsSelected(List<Seat> seats)
+    {
+        await ReservationState.SetSelectedSeatsAsync(seats);
+        // State değiştiğinde UI'ı güncelle
+        StateHasChanged();
+    }
+
+    private async Task HandleAllFormsCompleted()
+    {
+        await ReservationState.SetSelectedSeatsAsync(ReservationState.SelectedSeats);
+        StateHasChanged();
+    }
+
+    private bool CanProceedToPayment()
+    {
+        if (ReservationState.SelectedSeats == null || !ReservationState.SelectedSeats.Any())
+            return false;
+
+        // Tüm seçili koltukların yolcu bilgileri tamamlandı mı kontrol et
+        return ReservationState.SelectedSeats.All(s => 
+            s.Passenger != null && 
+            !string.IsNullOrWhiteSpace(s.Passenger.Ad) && 
+            !string.IsNullOrWhiteSpace(s.Passenger.Soyad) &&
+            !string.IsNullOrWhiteSpace(s.Passenger.Eposta) &&
+            !string.IsNullOrWhiteSpace(s.Passenger.TCKimlikNo) &&
+            !string.IsNullOrWhiteSpace(s.Passenger.Telefon));
+    }
+
+    private void GoToPayment()
+    {
+        NavigationManager.NavigateTo("/payment");
+    }
+
+    private List<int> GetOccupiedSeats()
+    {
+        // Daha önce rezerve edilmiş koltuklar + örnek dolu koltuklar
+        var defaultOccupied = new List<int> { 5, 12, 23, 31 };
+        return _reservedSeats.Union(defaultOccupied).Distinct().ToList();
+    }
+
+    public void Dispose()
+    {
+        ReservationState.StateChanged -= OnStateChanged;
+    }
+}

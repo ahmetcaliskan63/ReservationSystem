@@ -1,0 +1,379 @@
+@using BiletRezervasyonSistemi.Models
+@using BiletRezervasyonSistemi.Components
+
+<div class="seat-map-wrapper">
+    <div class="seat-map-container">
+        <h4>Koltuk Seçimi</h4>
+        <div class="bus-layout">
+        <div class="bus-front">
+            <div class="front-label">Ön</div>
+        </div>
+            
+            <div class="seats-grid">
+                @foreach (var row in seatRows)
+                {
+                    <div class="seat-row">
+                        <span class="row-number">@row.RowNumber</span>
+                        
+                        <div class="left-seats">
+                            @foreach (var seat in row.LeftSeats)
+                            {
+                                <button 
+                                    class="seat @GetSeatClass(seat)"
+                                    @onclick="() => OnSeatClick(seat)"
+                                    disabled="@(seat.Status == SeatStatus.Occupied)"
+                                    title="@GetSeatTitle(seat)">
+                                    @seat.SeatNumber
+                                </button>
+                            }
+                        </div>
+                        
+                        <div class="aisle"></div>
+                        
+                        <div class="right-seats">
+                            @foreach (var seat in row.RightSeats)
+                            {
+                                <button 
+                                    class="seat @GetSeatClass(seat)"
+                                    @onclick="() => OnSeatClick(seat)"
+                                    disabled="@(seat.Status == SeatStatus.Occupied)"
+                                    title="@GetSeatTitle(seat)">
+                                    @seat.SeatNumber
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            
+            <div class="bus-back">
+                <div class="back-label">Arka</div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-seat seat-empty"></div>
+                <span>Boş</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-seat seat-occupied"></div>
+                <span>Dolu</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-seat seat-selected"></div>
+                <span>Seçili</span>
+            </div>
+        </div>
+        
+        @if (selectedSeats.Any())
+        {
+            <div class="selected-seats-info">
+                <strong>Seçili Koltuklar:</strong> @string.Join(", ", selectedSeats.Select(s => s.SeatNumber))
+            </div>
+        }
+    </div>
+
+    @if (selectedSeats.Any())
+    {
+        <div class="passenger-forms-section">
+            <h4>Yolcu Bilgileri</h4>
+            <div class="passenger-forms-grid">
+                @foreach (var seat in selectedSeats.OrderBy(s => s.SeatNumber))
+                {
+                    <div class="passenger-form-card">
+                        <div class="form-card-header">
+                            <h5>Koltuk @seat.SeatNumber</h5>
+                            <button class="btn-remove-seat" @onclick="() => RemoveSeat(seat)" title="Koltuk Seçimini Kaldır">
+                                X
+                            </button>
+                        </div>
+                        <PassengerForm 
+                            InitialPassenger="@seat.Passenger"
+                            OnSubmit="@((Passenger p) => HandlePassengerSubmit(seat, p))"
+                            OnReset="@(() => HandlePassengerReset(seat))" />
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public string OtobusTipi { get; set; } = string.Empty;
+
+    [Parameter]
+    public int KoltukSayisi { get; set; }
+
+    [Parameter]
+    public List<int>? OccupiedSeats { get; set; }
+
+    [Parameter]
+    public EventCallback<List<Seat>> OnSeatsSelected { get; set; }
+
+    [Parameter]
+    public EventCallback OnAllFormsCompleted { get; set; }
+
+    private List<SeatRow> seatRows = new();
+    private List<Seat> allSeats = new();
+    private List<Seat> selectedSeats = new();
+
+    [Parameter]
+    public List<Seat>? ExistingSelectedSeats { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        InitializeSeats();
+        
+        // Önce dolu koltukları işaretle
+        if (OccupiedSeats != null && OccupiedSeats.Any())
+        {
+            foreach (var seat in allSeats.Where(s => OccupiedSeats.Contains(s.SeatNumber)))
+            {
+                seat.Status = SeatStatus.Occupied;
+            }
+        }
+        
+        // Dışarıdan gelen seçili koltukları yükle (ReservationState'ten)
+        if (ExistingSelectedSeats != null && ExistingSelectedSeats.Any())
+        {
+            foreach (var existingSeat in ExistingSelectedSeats)
+            {
+                var seat = allSeats.FirstOrDefault(s => s.SeatNumber == existingSeat.SeatNumber);
+                if (seat != null && seat.Status != SeatStatus.Occupied)
+                {
+                    seat.Status = SeatStatus.Selected;
+                    seat.Passenger = existingSeat.Passenger;
+                    if (!selectedSeats.Contains(seat))
+                    {
+                        selectedSeats.Add(seat);
+                    }
+                }
+            }
+        }
+        
+        // State'i güncelle
+        StateHasChanged();
+    }
+
+    private void InitializeSeats()
+    {
+        allSeats.Clear();
+        seatRows.Clear();
+        selectedSeats.Clear();
+
+        if (string.IsNullOrWhiteSpace(OtobusTipi) || KoltukSayisi <= 0)
+            return;
+
+        // Otobüs tipine göre sıra başına koltuk sayısını belirle
+        int seatsPerRow;
+        int leftSeatsPerRow;
+        int rightSeatsPerRow;
+
+        if (OtobusTipi == "2+1")
+        {
+            leftSeatsPerRow = 1;
+            rightSeatsPerRow = 2;
+            seatsPerRow = 3;
+        }
+        else if (OtobusTipi == "2+2")
+        {
+            leftSeatsPerRow = 2;
+            rightSeatsPerRow = 2;
+            seatsPerRow = 4;
+        }
+        else
+        {
+            // Varsayılan 2+2
+            leftSeatsPerRow = 2;
+            rightSeatsPerRow = 2;
+            seatsPerRow = 4;
+        }
+
+        // Toplam sıra sayısını hesapla
+        int totalRows = (int)Math.Ceiling((double)KoltukSayisi / seatsPerRow);
+
+        int seatNumber = 1;
+        int rowNumber = 1;
+
+        for (int row = 0; row < totalRows; row++)
+        {
+            var leftSeats = new List<Seat>();
+            var rightSeats = new List<Seat>();
+
+            // Sol koltuklar
+            for (int col = 0; col < leftSeatsPerRow && seatNumber <= KoltukSayisi; col++)
+            {
+                var seat = new Seat
+                {
+                    SeatNumber = seatNumber,
+                    Status = SeatStatus.Empty, // Başlangıçta boş, OnParametersSet'te güncellenecek
+                    Position = "left",
+                    Row = rowNumber,
+                    Column = col
+                };
+                leftSeats.Add(seat);
+                allSeats.Add(seat);
+                seatNumber++;
+            }
+
+            // Sağ koltuklar
+            for (int col = 0; col < rightSeatsPerRow && seatNumber <= KoltukSayisi; col++)
+            {
+                var seat = new Seat
+                {
+                    SeatNumber = seatNumber,
+                    Status = SeatStatus.Empty, // Başlangıçta boş, OnParametersSet'te güncellenecek
+                    Position = "right",
+                    Row = rowNumber,
+                    Column = col + leftSeatsPerRow
+                };
+                rightSeats.Add(seat);
+                allSeats.Add(seat);
+                seatNumber++;
+            }
+
+            seatRows.Add(new SeatRow
+            {
+                RowNumber = rowNumber,
+                LeftSeats = leftSeats,
+                RightSeats = rightSeats
+            });
+
+            rowNumber++;
+        }
+    }
+
+    private SeatStatus GetSeatStatus(int seatNumber)
+    {
+        // Dolu koltuk kontrolü
+        if (OccupiedSeats != null && OccupiedSeats.Contains(seatNumber))
+        {
+            return SeatStatus.Occupied;
+        }
+        
+        // Seçili koltuk kontrolü
+        if (selectedSeats.Any(s => s.SeatNumber == seatNumber))
+        {
+            return SeatStatus.Selected;
+        }
+        
+        return SeatStatus.Empty;
+    }
+
+    private void OnSeatClick(Seat seat)
+    {
+        if (seat.Status == SeatStatus.Occupied)
+            return;
+
+        if (seat.Status == SeatStatus.Selected)
+        {
+            // Seçimi kaldır
+            seat.Status = SeatStatus.Empty;
+            seat.Passenger = null;
+            selectedSeats.Remove(seat);
+        }
+        else
+        {
+            // Seç
+            seat.Status = SeatStatus.Selected;
+            if (!selectedSeats.Contains(seat))
+            {
+                selectedSeats.Add(seat);
+                // Yeni seçilen koltuk için boş passenger oluştur
+                if (seat.Passenger == null)
+                {
+                    seat.Passenger = new Passenger();
+                }
+            }
+        }
+
+        StateHasChanged();
+
+        // EventCallback'i tetikle
+        if (OnSeatsSelected.HasDelegate)
+        {
+            OnSeatsSelected.InvokeAsync(selectedSeats.ToList());
+        }
+    }
+
+    private void RemoveSeat(Seat seat)
+    {
+        seat.Status = SeatStatus.Empty;
+        seat.Passenger = null;
+        selectedSeats.Remove(seat);
+        StateHasChanged();
+
+        if (OnSeatsSelected.HasDelegate)
+        {
+            OnSeatsSelected.InvokeAsync(selectedSeats.ToList());
+        }
+    }
+
+    private async Task HandlePassengerSubmit(Seat seat, Passenger passenger)
+    {
+        seat.Passenger = passenger;
+        StateHasChanged();
+
+        if (OnSeatsSelected.HasDelegate)
+        {
+            await OnSeatsSelected.InvokeAsync(selectedSeats.ToList());
+        }
+
+        // Tüm seçili koltukların formları tamamlandı mı kontrol et
+        CheckAllFormsCompleted();
+    }
+
+    private void CheckAllFormsCompleted()
+    {
+        if (selectedSeats.Any() && 
+            selectedSeats.All(s => s.Passenger != null && 
+                                  !string.IsNullOrWhiteSpace(s.Passenger.Ad) && 
+                                  !string.IsNullOrWhiteSpace(s.Passenger.Soyad) &&
+                                  !string.IsNullOrWhiteSpace(s.Passenger.Eposta) &&
+                                  !string.IsNullOrWhiteSpace(s.Passenger.TCKimlikNo) &&
+                                  !string.IsNullOrWhiteSpace(s.Passenger.Telefon)))
+        {
+            if (OnAllFormsCompleted.HasDelegate)
+            {
+                OnAllFormsCompleted.InvokeAsync();
+            }
+        }
+    }
+
+    private void HandlePassengerReset(Seat seat)
+    {
+        seat.Passenger = new Passenger();
+        StateHasChanged();
+    }
+
+    private string GetSeatClass(Seat seat)
+    {
+        return seat.Status switch
+        {
+            SeatStatus.Empty => "seat-empty",
+            SeatStatus.Occupied => "seat-occupied",
+            SeatStatus.Selected => "seat-selected",
+            _ => "seat-empty"
+        };
+    }
+
+    private string GetSeatTitle(Seat seat)
+    {
+        return seat.Status switch
+        {
+            SeatStatus.Empty => $"Koltuk {seat.SeatNumber} - Boş",
+            SeatStatus.Occupied => $"Koltuk {seat.SeatNumber} - Dolu",
+            SeatStatus.Selected => $"Koltuk {seat.SeatNumber} - Seçili",
+            _ => $"Koltuk {seat.SeatNumber}"
+        };
+    }
+
+    private class SeatRow
+    {
+        public int RowNumber { get; set; }
+        public List<Seat> LeftSeats { get; set; } = new();
+        public List<Seat> RightSeats { get; set; } = new();
+    }
+}

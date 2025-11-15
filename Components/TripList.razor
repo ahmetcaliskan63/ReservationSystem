@@ -1,0 +1,158 @@
+@using BiletRezervasyonSistemi.Models
+@using BiletRezervasyonSistemi.Services
+@inject TripService TripService
+
+<div class="trip-list-container">
+    <h3>Sefer Ara</h3>
+    
+    <div class="filter-section">
+        <div class="filter-group">
+            <label for="kalkisSehri">Kalkış Şehri:</label>
+            <input type="text" id="kalkisSehri" @bind="filterKalkisSehri" @bind:event="oninput" placeholder="Kalkış şehri girin" />
+        </div>
+        
+        <div class="filter-group">
+            <label for="varisSehri">Varış Şehri:</label>
+            <input type="text" id="varisSehri" @bind="filterVarisSehri" @bind:event="oninput" placeholder="Varış şehri girin" />
+        </div>
+        
+        <div class="filter-group">
+            <label for="tarih">Tarih:</label>
+            <input type="date" id="tarih" @bind="filterTarih" @bind:event="onchange" />
+        </div>
+        
+        <div class="filter-group">
+            <button type="button" @onclick="ApplyFilters" class="btn-filter">Filtrele</button>
+            <button type="button" @onclick="ClearFilters" class="btn-clear">Temizle</button>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <p>Yükleniyor...</p>
+    }
+    else if (filteredTrips == null || !filteredTrips.Any())
+    {
+        <p class="no-results">Sefer bulunamadı.</p>
+    }
+    else
+    {
+        <div class="trips-grid">
+            @foreach (var trip in filteredTrips)
+            {
+                <div class="trip-card" @onclick="() => OnTripSelected(trip)">
+                    <div class="trip-header">
+                        <h4>@trip.Firma</h4>
+                        <span class="trip-type">@trip.OtobusTipi</span>
+                    </div>
+                    <div class="trip-route">
+                        <div class="route-item">
+                            <span class="city">@trip.KalkisSehri</span>
+                            <span class="time">@trip.KalkisZamani.ToString("HH:mm")</span>
+                        </div>
+                        <div class="route-arrow">→</div>
+                        <div class="route-item">
+                            <span class="city">@trip.VarisSehri</span>
+                            <span class="date">@trip.KalkisZamani.ToString("dd.MM.yyyy")</span>
+                        </div>
+                    </div>
+                    <div class="trip-footer">
+                        <span class="price">@trip.Fiyat.ToString("N2") ₺</span>
+                        <span class="seats">@trip.KoltukSayisi Koltuk</span>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public List<Trip>? Trips { get; set; }
+
+    [Parameter]
+    public EventCallback<Trip> OnTripClick { get; set; }
+
+    private List<Trip> allTrips = new();
+    private List<Trip>? filteredTrips;
+    private bool isLoading = true;
+
+    private string filterKalkisSehri = string.Empty;
+    private string filterVarisSehri = string.Empty;
+    private DateTime? filterTarih;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadTrips();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Trips != null && Trips.Any())
+        {
+            allTrips = Trips;
+            filteredTrips = allTrips;
+            isLoading = false;
+        }
+        else
+        {
+            await LoadTrips();
+        }
+    }
+
+    private async Task LoadTrips()
+    {
+        isLoading = true;
+        try
+        {
+            allTrips = await TripService.GetTripsAsync();
+            filteredTrips = allTrips;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Seferler yüklenirken hata: {ex.Message}");
+            filteredTrips = new List<Trip>();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void ApplyFilters()
+    {
+        filteredTrips = allTrips.Where(trip =>
+        {
+            bool matchesKalkis = string.IsNullOrWhiteSpace(filterKalkisSehri) || 
+                                 trip.KalkisSehri.Contains(filterKalkisSehri, StringComparison.OrdinalIgnoreCase);
+            
+            bool matchesVaris = string.IsNullOrWhiteSpace(filterVarisSehri) || 
+                                trip.VarisSehri.Contains(filterVarisSehri, StringComparison.OrdinalIgnoreCase);
+            
+            bool matchesTarih = !filterTarih.HasValue || 
+                                trip.KalkisZamani.Date == filterTarih.Value.Date;
+
+            return matchesKalkis && matchesVaris && matchesTarih;
+        }).ToList();
+
+        StateHasChanged();
+    }
+
+    private void ClearFilters()
+    {
+        filterKalkisSehri = string.Empty;
+        filterVarisSehri = string.Empty;
+        filterTarih = null;
+        filteredTrips = allTrips;
+        StateHasChanged();
+    }
+
+    private async Task OnTripSelected(Trip trip)
+    {
+        if (OnTripClick.HasDelegate)
+        {
+            await OnTripClick.InvokeAsync(trip);
+        }
+    }
+}
+

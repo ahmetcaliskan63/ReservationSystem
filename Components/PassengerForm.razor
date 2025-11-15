@@ -1,0 +1,128 @@
+@using BiletRezervasyonSistemi.Models
+@using System.ComponentModel.DataAnnotations
+
+<EditForm Model="@passenger" OnValidSubmit="HandleValidSubmit" OnInvalidSubmit="HandleInvalidSubmit">
+    <DataAnnotationsValidator />
+    
+    <div class="passenger-form-container">
+        <h4>Yolcu Bilgileri</h4>
+        
+        <div class="form-group">
+            <label for="ad">Ad <span class="required">*</span></label>
+            <InputText id="ad" @bind-Value="passenger.Ad" class="form-control" placeholder="Adınızı giriniz" />
+            <ValidationMessage For="@(() => passenger.Ad)" />
+        </div>
+
+        <div class="form-group">
+            <label for="soyad">Soyad <span class="required">*</span></label>
+            <InputText id="soyad" @bind-Value="passenger.Soyad" class="form-control" placeholder="Soyadınızı giriniz" />
+            <ValidationMessage For="@(() => passenger.Soyad)" />
+        </div>
+
+        <div class="form-group">
+            <label for="eposta">E-posta <span class="required">*</span></label>
+            <InputText id="eposta" @bind-Value="passenger.Eposta" class="form-control" type="email" placeholder="ornek@email.com" />
+            <ValidationMessage For="@(() => passenger.Eposta)" />
+        </div>
+
+        <div class="form-group">
+            <label for="tckimlikno">TC Kimlik No <span class="required">*</span></label>
+            <InputText id="tckimlikno" @bind-Value="passenger.TCKimlikNo" class="form-control" maxlength="11" placeholder="11 haneli TC Kimlik No" />
+            <ValidationMessage For="@(() => passenger.TCKimlikNo)" />
+            <small class="form-text">TC Kimlik No 11 haneli olmalıdır.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="telefon">Telefon <span class="required">*</span></label>
+            <InputText id="telefon" @bind-Value="passenger.Telefon" class="form-control" maxlength="11" placeholder="5XX XXX XX XX" />
+            <ValidationMessage For="@(() => passenger.Telefon)" />
+            <small class="form-text">Telefon numarası 10-11 haneli olmalıdır.</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit" disabled="@isSubmitting">
+                @if (isSubmitting)
+                {
+                    <span>Kaydediliyor...</span>
+                }
+                else
+                {
+                    <span>Devam Et</span>
+                }
+            </button>
+            @if (OnReset.HasDelegate)
+            {
+                <button type="button" class="btn-reset" @onclick="HandleReset">
+                    Temizle
+                </button>
+            }
+        </div>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter]
+    public Passenger? InitialPassenger { get; set; }
+
+    [Parameter]
+    public EventCallback<Passenger> OnSubmit { get; set; }
+
+    [Parameter]
+    public EventCallback OnReset { get; set; }
+
+    private Passenger passenger = new();
+    private bool isSubmitting = false;
+
+    protected override void OnParametersSet()
+    {
+        if (InitialPassenger != null)
+        {
+            passenger = new Passenger
+            {
+                Ad = InitialPassenger.Ad,
+                Soyad = InitialPassenger.Soyad,
+                Eposta = InitialPassenger.Eposta,
+                TCKimlikNo = InitialPassenger.TCKimlikNo,
+                Telefon = InitialPassenger.Telefon
+            };
+        }
+        else
+        {
+            passenger = new Passenger();
+        }
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        isSubmitting = true;
+        try
+        {
+            if (OnSubmit.HasDelegate)
+            {
+                await OnSubmit.InvokeAsync(passenger);
+            }
+        }
+        finally
+        {
+            isSubmitting = false;
+            StateHasChanged();
+        }
+    }
+
+    private void HandleInvalidSubmit()
+    {
+        // Form geçersiz olduğunda yapılacak işlemler
+        Console.WriteLine("Form geçersiz. Lütfen tüm alanları kontrol edin.");
+    }
+
+    private async Task HandleReset()
+    {
+        passenger = new Passenger();
+        if (OnReset.HasDelegate)
+        {
+            await OnReset.InvokeAsync();
+        }
+        StateHasChanged();
+    }
+}
+

@@ -1,0 +1,40 @@
+@page "/"
+@page "/home"
+@using BiletRezervasyonSistemi.Components
+@using BiletRezervasyonSistemi.Services
+@using BiletRezervasyonSistemi.Models
+@inject ReservationStateService ReservationState
+@inject NavigationManager NavigationManager
+
+<PageTitle>OTICK - Otobüs Bilet Rezervasyon Sistemi</PageTitle>
+
+<div class="home-page">
+    <div class="home-header">
+        <h1>OTICK'e Hoş Geldiniz!</h1>
+        <p class="subtitle">Otobüs biletlerinizi kolayca rezerve edin</p>
+    </div>
+
+    <TripList OnTripClick="HandleTripSelection" />
+</div>
+
+@code {
+    private async Task HandleTripSelection(Trip selectedTrip)
+    {
+        // Seçilen seferi state'e kaydet
+        await ReservationState.SetSelectedTripAsync(selectedTrip);
+        
+        // Yeni sefer seçildiğinde mevcut seçili koltukları temizle
+        await ReservationState.SetSelectedSeatsAsync(new List<Seat>());
+        await ReservationState.SetPassengerAsync(null);
+        await ReservationState.SetReservationCodeAsync(string.Empty);
+        
+        // Checkout sayfasına yönlendir
+        NavigationManager.NavigateTo("/checkout");
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Sayfa yüklendiğinde state'i yükle
+        await ReservationState.LoadStateAsync();
+    }
+}

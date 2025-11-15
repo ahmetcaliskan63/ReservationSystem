@@ -1,0 +1,424 @@
+.seat-map-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+}
+
+.seat-map-container {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.seat-map-container h4 {
+    margin: 0 0 1.5rem 0;
+    color: #2c3e50;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.bus-layout {
+    background-color: white;
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.bus-front,
+.bus-back {
+    text-align: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    border-radius: 8px;
+    margin: 0 auto;
+    max-width: 200px;
+}
+
+.bus-front {
+    margin-bottom: 1.5rem;
+}
+
+.bus-back {
+    margin-top: 1.5rem;
+}
+
+
+.front-label,
+.back-label {
+    font-weight: 700;
+    color: #495057;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.seats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 0;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+}
+
+.row-number {
+    min-width: 2rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #6c757d;
+    background-color: #f8f9fa;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+.left-seats,
+.right-seats {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.left-seats {
+    justify-content: flex-end;
+}
+
+.right-seats {
+    justify-content: flex-start;
+}
+
+.aisle {
+    width: 3rem;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #adb5bd 50%, transparent 100%);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.aisle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    background: #adb5bd;
+    border-radius: 50%;
+}
+
+.seat {
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    background-color: white;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.875rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2c3e50;
+    flex-shrink: 0;
+}
+
+.seat:hover:not(:disabled) {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.seat:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.seat-empty {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border-color: #28a745;
+}
+
+.seat-empty:hover:not(:disabled) {
+    background: linear-gradient(135deg, #218838 0%, #1e9b82 100%);
+    border-color: #218838;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+.seat-occupied {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    border-color: #dc3545;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.seat-selected {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: white;
+    border-color: #6c757d;
+    box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.3);
+    font-weight: 700;
+}
+
+.seat-selected:hover:not(:disabled) {
+    background: linear-gradient(135deg, #5a6268 0%, #3e444a 100%);
+    border-color: #5a6268;
+    box-shadow: 0 0 0 4px rgba(108, 117, 125, 0.4);
+}
+
+.seat:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #495057;
+    font-weight: 500;
+}
+
+.legend-seat {
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.legend-seat.seat-empty {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border-color: #28a745;
+}
+
+.legend-seat.seat-occupied {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    border-color: #dc3545;
+}
+
+.legend-seat.seat-selected {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    border-color: #6c757d;
+}
+
+.selected-seats-info {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 2px solid #c3e6cb;
+    border-radius: 8px;
+    color: #155724;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .seat-map-container {
+        padding: 1rem;
+    }
+
+    .seat-map-container h4 {
+        font-size: 1.25rem;
+    }
+
+    .bus-layout {
+        padding: 1rem;
+    }
+
+    .seat {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 0.75rem;
+    }
+
+    .aisle {
+        width: 2rem;
+        font-size: 1rem;
+    }
+
+    .row-number {
+        min-width: 1.5rem;
+        font-size: 0.75rem;
+    }
+
+    .legend {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
+.passenger-forms-section {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.1), 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 2px solid #e3e8ff;
+}
+
+.passenger-forms-section h4 {
+    margin: 0 0 2rem 0;
+    color: #1e40af;
+    font-size: 1.625rem;
+    font-weight: 700;
+    text-align: center;
+    padding-bottom: 1.25rem;
+    border-bottom: 3px solid #3b82f6;
+    letter-spacing: -0.5px;
+}
+
+.passenger-forms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+.passenger-form-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+    border: 2px solid #dbeafe;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.passenger-form-card:hover {
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+    border-color: #93c5fd;
+}
+
+.form-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.form-card-header h5 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.btn-remove-seat {
+    width: 28px;
+    height: 28px;
+    border: 2px solid #dc3545;
+    border-radius: 50%;
+    background: white;
+    color: #dc3545;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+}
+
+.btn-remove-seat:hover {
+    background: #dc3545;
+    color: white;
+    transform: scale(1.1);
+}
+
+.btn-remove-seat:active {
+    transform: scale(0.95);
+}
+
+.passenger-form-card .passenger-form-container {
+    max-width: 100%;
+    padding: 1rem;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+}
+
+.passenger-form-card .passenger-form-container h4 {
+    display: none;
+}
+
+.passenger-form-card .form-actions {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+}
+
+.passenger-form-card .btn-submit {
+    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
+}
+
+.passenger-form-card .btn-reset {
+    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
+}
+
+@media (max-width: 768px) {
+    .passenger-forms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .passenger-forms-section {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .seat-map-container {
+        padding: 0.75rem;
+    }
+
+    .seat {
+        width: 2.25rem;
+        height: 2.25rem;
+        font-size: 0.7rem;
+    }
+
+    .seat-row {
+        gap: 0.5rem;
+    }
+
+    .left-seats,
+    .right-seats {
+        gap: 0.375rem;
+    }
+
+    .passenger-form-card {
+        padding: 1rem;
+    }
+}
