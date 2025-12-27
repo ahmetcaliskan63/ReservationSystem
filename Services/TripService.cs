@@ -19,7 +19,8 @@ public class TripService
     {
         try
         {
-            var trips = await _httpClient.GetFromJsonAsync<List<Trip>>("data/trips.json");
+            // Backend API'den seferleri çek
+            var trips = await _httpClient.GetFromJsonAsync<List<Trip>>("api/trips");
             return trips ?? new List<Trip>();
         }
         catch (Exception ex)

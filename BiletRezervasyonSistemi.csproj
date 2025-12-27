@@ -12,5 +12,13 @@
     <PackageReference Include="System.Text.Json" Version="8.0.5" />
   </ItemGroup>
 
+  <!-- Backend klasörünü build'den exclude et -->
+  <ItemGroup>
+    <Compile Remove="RezervasyonSistemiBackend\**" />
+    <Content Remove="RezervasyonSistemiBackend\**" />
+    <EmbeddedResource Remove="RezervasyonSistemiBackend\**" />
+    <None Remove="RezervasyonSistemiBackend\**" />
+  </ItemGroup>
+
 </Project>
 

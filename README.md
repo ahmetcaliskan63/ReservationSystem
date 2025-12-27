@@ -1,80 +1,92 @@
-                      OTICK - BİLET REZERVASYON SİSTEMİ
+# Bus Reservation System
 
-PROJE BİLGİLERİ
+A modern bus ticket reservation system built with Blazor WebAssembly and ASP.NET Core Web API.
 
-Proje Adı: OTICK - Otobüs Bilet Rezervasyon Sistemi
-Geliştirme Ortamı: .NET Blazor WebAssembly
-Dil: C#, Razor, HTML, CSS, JavaScript
+## 🚀 Features
 
---------------------------------------------------------------------------------
-                        PROJE ÖZELLİKLERİ
---------------------------------------------------------------------------------
+- **Trip Search**: Search for bus trips by origin, destination, and date
+- **Seat Selection**: Interactive seat map with real-time availability
+- **Passenger Management**: Add multiple passengers with detailed information
+- **Payment Processing**: Secure payment form with auto-formatting and validation
+- **Reservation Management**: Generate and track reservations with PNR codes
 
-1. VERİ MODELLERİ:
-   - Trip: Sefer bilgileri (Firma, Kalkış, Varış, Tarih, Fiyat, Otobüs Tipi, Koltuk Sayısı)
-   - Seat: Koltuk bilgileri (Numara, Durum, Pozisyon, Yolcu bilgisi)
-   - Passenger: Yolcu bilgileri (Ad, Soyad, E-posta, TC Kimlik No, Telefon) - DataAnnotations ile validasyonlu
+## 🛠️ Tech Stack
 
-2. SERVİSLER:
-   - TripService: JSON dosyasından sefer verilerini asenkron okuma
-   - LocalStorageService: Tarayıcı localStorage işlemleri (IJSRuntime ile)
-   - ReservationStateService: Rezervasyon durumu yönetimi (Scoped Service)
-     * Seçilen sefer, koltuklar ve yolcu bilgilerini saklama
-     * Rezerve koltukları sefer bazında localStorage'da saklama
-     * Sayfa yenileme durumunda verilerin korunması
+### Frontend
+- Blazor WebAssembly
+- C# / .NET 8
+- Blazored LocalStorage
+- Modern CSS with animations
 
-3. BİLEŞENLER:
-   - TripList: Sefer arama ve filtreleme (kalkış, varış, tarih)
-   - SeatMap: Koltuk seçimi (dinamik düzen, her koltuk için yolcu formu)
-   - BookingSummary: Rezervasyon özeti (fiyat hesaplamaları)
-   - PassengerForm: Yolcu bilgileri formu (validasyonlu, her koltuk için ayrı)
+### Backend
+- ASP.NET Core Web API
+- Entity Framework Core
+- SQL Server LocalDB
+- RESTful API design
 
-4. SAYFALAR:
-   - Home: Ana sayfa (sefer listesi ve filtreleme)
-   - Checkout: Koltuk seçimi ve yolcu bilgileri sayfası
-   - Payment: Ödeme sayfası ve rezervasyon tamamlama
+## 📦 Project Structure
 
-5. ÖZELLİKLER:
-   - Responsive tasarım (Mobil, Tablet, Desktop)
-   - LocalStorage ile veri saklama ve sayfa yenileme desteği
-   - Form validasyonu (DataAnnotations ile client-side validasyon)
-   - Rezervasyon kodu üretimi (PNR formatı)
-   - Dinamik koltuk düzeni (2+1 ve 2+2 otobüs tipleri)
-   - Modern UI/UX tasarımı (Mavi tema, gradient arka planlar)
-   - Her koltuk için ayrı yolcu bilgisi formu
-   - Rezerve koltukların localStorage'da saklanması
-   - Yazdırma özelliği (PDF için optimize edilmiş print stilleri)
-   - Ödeme simülasyonu ve rezervasyon tamamlama akışı
+```
+BiletRezervasyonSistemi/
+├── Pages/                  # Blazor pages
+├── Components/            # Reusable components
+├── Models/               # Data models
+├── Services/             # Business logic services
+└── wwwroot/              # Static assets
 
---------------------------------------------------------------------------------
-                          PROJE TEKNİK DETAYLARI
---------------------------------------------------------------------------------
+RezervasyonSistemiBackend/
+├── BiletRezervasyonSistemi.API/        # Web API
+├── BiletRezervasyonSistemi.Data/       # Data access layer
+└── BiletRezervasyonSistemi.Shared/     # Shared DTOs
+```
 
-KULLANILAN TEKNOLOJİLER:
-- .NET Blazor WebAssembly
-- C# 10.0
-- Razor Components
-- HTML5, CSS3 (Grid, Flexbox)
-- JavaScript (IJSRuntime)
-- LocalStorage API
+## 🚦 Getting Started
 
-KULLANILAN KÜTÜPHANELER:
-- Microsoft.AspNetCore.Components.WebAssembly
-- System.Net.Http.Json
-- System.Text.Json
+### Prerequisites
+- .NET 8 SDK
+- SQL Server LocalDB
 
---------------------------------------------------------------------------------
-                          PROJE ÖZETİ
---------------------------------------------------------------------------------
+### Running the Application
 
-Bu proje, Blazor WebAssembly teknolojisi kullanılarak geliştirilmiş bir otobüs
-bilet rezervasyon sistemidir. Kullanıcılar sefer arayabilir, koltuk seçebilir,
-her koltuk için ayrı yolcu bilgilerini girebilir, ödeme yapabilir ve rezervasyon
-tamamlayabilir. Tüm veriler tarayıcı localStorage'ında saklanarak sayfa yenilendiğinde
-bile korunur. Rezerve koltuklar sefer bazında saklanarak aynı sefere tekrar girildiğinde
-dolu olarak gösterilir.
+1. **Start Backend API**:
+```bash
+cd RezervasyonSistemiBackend
+dotnet run --project BiletRezervasyonSistemi.API
+```
 
-Proje, modern web geliştirme prensipleri kullanılarak, responsive tasarım ile
-mobil, tablet ve masaüstü cihazlarda sorunsuz çalışacak şekilde geliştirilmiştir.
-Mavi tema ile tutarlı bir görsel kimlik oluşturulmuş, yazdırma özelliği ile PDF
-olarak bilet alınabilmesi sağlanmıştır.
+2. **Start Frontend**:
+```bash
+cd BiletRezervasyonSistemi
+dotnet run
+```
+
+3. **Access the application**:
+- Frontend: http://localhost:5000
+- Backend API: http://localhost:5235
+
+## 🎨 Key Features
+
+### Payment Form Enhancements
+- Auto-formatting for card numbers (spaces every 4 digits)
+- Auto-formatting for expiry dates (MM/YY with auto-slash)
+- Real-time validation with user-friendly error messages
+- Success toast notifications
+- Modern, responsive design
+
+### Seat Selection
+- Visual seat map with color-coded availability
+- Real-time seat reservation status
+- Multi-seat selection support
+
+### Reservation System
+- Unique PNR code generation
+- Reservation tracking and management
+- Email notifications (planned)
+
+## 📝 License
+
+This project is for educational purposes.
+
+## 👨‍💻 Author
+
+Ahmet Çalışkan

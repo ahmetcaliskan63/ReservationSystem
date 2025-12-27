@@ -1,10 +1,12 @@
 using BiletRezervasyonSistemi.Models;
+using System.Net.Http.Json;
 
 namespace BiletRezervasyonSistemi.Services;
 
 public class ReservationStateService
 {
     private readonly ILocalStorageService _localStorage;
+    private readonly HttpClient _httpClient;
     private const string SELECTED_TRIP_KEY = "selectedTrip";
     private const string SELECTED_SEATS_KEY = "selectedSeats";
     private const string PASSENGER_KEY = "passenger";
@@ -18,9 +20,10 @@ public class ReservationStateService
 
     public event Action? StateChanged;
 
-    public ReservationStateService(ILocalStorageService localStorage)
+    public ReservationStateService(ILocalStorageService localStorage, HttpClient httpClient)
     {
         _localStorage = localStorage;
+        _httpClient = httpClient;
     }
 
     // Seçilen Sefer
@@ -145,15 +148,27 @@ public class ReservationStateService
         return SelectedTrip != null && SelectedSeats.Any();
     }
 
-    // Belirli bir sefer için rezerve edilmiş koltuk numaralarını getirir
-    
-    public async Task<List<int>> GetReservedSeatsForTripAsync(string tripId)
+    // Belirli bir sefer için rezerve edilmiş koltuk numaralarını API'den getirir
+    public async Task<List<int>> GetReservedSeatsForTripAsync(int tripId)
     {
         try
         {
-            var key = $"{RESERVED_SEATS_PREFIX}{tripId}";
-            var reservedSeats = await _localStorage.GetItemAsync<List<int>>(key);
-            return reservedSeats ?? new List<int>();
+            // Backend API'den müsait koltukları çek
+            var availableSeats = await _httpClient.GetFromJsonAsync<List<int>>($"api/trips/{tripId}/available-seats");
+            
+            if (availableSeats == null || !availableSeats.Any())
+                return new List<int>();
+            
+            // Tüm koltuk numaralarını al (sefer bilgisinden)
+            if (SelectedTrip != null && SelectedTrip.Id == tripId)
+            {
+                var allSeats = Enumerable.Range(1, SelectedTrip.KoltukSayisi).ToList();
+                // Müsait olmayanlar = rezerve edilmiş
+                var reservedSeats = allSeats.Except(availableSeats).ToList();
+                return reservedSeats;
+            }
+            
+            return new List<int>();
         }
         catch (Exception ex)
         {
@@ -162,21 +177,67 @@ public class ReservationStateService
         }
     }
 
-    
-    // Belirli bir sefer için koltukları rezerve eder
-    
-    public async Task ReserveSeatsForTripAsync(string tripId, List<Seat> seats)
+    // Backend API'ye rezervasyon gönderir
+    public async Task<bool> CreateReservationAsync()
     {
         try
         {
-            var key = $"{RESERVED_SEATS_PREFIX}{tripId}";
-            var seatNumbers = seats.Select(s => s.SeatNumber).ToList();
-            await _localStorage.SetItemAsync(key, seatNumbers);
+            if (SelectedTrip == null || !SelectedSeats.Any())
+            {
+                Console.WriteLine("Rezervasyon oluşturulamadı: Sefer veya koltuk seçilmemiş");
+                return false;
+            }
+
+            // CreateReservationDto oluştur
+            var reservationDto = new
+            {
+                TripId = SelectedTrip.Id,
+                SeatPassengers = SelectedSeats.Select(seat => new
+                {
+                    SeatNumber = seat.SeatNumber,
+                    Passenger = new
+                    {
+                        Ad = seat.Passenger?.Ad ?? "",
+                        Soyad = seat.Passenger?.Soyad ?? "",
+                        Eposta = seat.Passenger?.Eposta ?? "",
+                        TCKimlikNo = seat.Passenger?.TCKimlikNo ?? "",
+                        Telefon = seat.Passenger?.Telefon ?? ""
+                    }
+                }).ToList()
+            };
+
+            // API'ye POST isteği gönder
+            var response = await _httpClient.PostAsJsonAsync("api/reservations", reservationDto);
+            
+            if (response.IsSuccessStatusCode)
+            {
+                var result = await response.Content.ReadFromJsonAsync<ReservationResponse>();
+                if (result != null)
+                {
+                    await SetReservationCodeAsync(result.ReservationCode);
+                    Console.WriteLine($"Rezervasyon başarılı! Kod: {result.ReservationCode}");
+                    return true;
+                }
+            }
+            else
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                Console.WriteLine($"Rezervasyon hatası: {error}");
+            }
+            
+            return false;
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Koltuklar rezerve edilirken hata: {ex.Message}");
+            Console.WriteLine($"Rezervasyon oluşturulurken hata: {ex.Message}");
+            return false;
         }
+    }
+
+    // Rezervasyon response için basit model
+    private class ReservationResponse
+    {
+        public string ReservationCode { get; set; } = string.Empty;
     }
 }
 

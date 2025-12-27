@@ -20,3 +20,109 @@ html, body {
     display: block;
 }
 
+/* Validation Summary Styles */
+.validation-summary {
+    background-color: #fee;
+    border: 1px solid #fcc;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 20px 0;
+    animation: slideDown 0.3s ease-out;
+}
+
+.validation-summary h4 {
+    color: #c33;
+    font-size: 16px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.validation-summary ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.validation-summary li {
+    color: #c33;
+    padding: 6px 0;
+    padding-left: 24px;
+    position: relative;
+}
+
+.validation-summary li::before {
+    content: "⚠";
+    position: absolute;
+    left: 0;
+    font-size: 16px;
+}
+
+/* Success Toast Styles */
+.success-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.success-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.toast-content h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.toast-content p {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Toast */
+@media (max-width: 768px) {
+    .success-toast {
+        right: 10px;
+        left: 10px;
+        top: 10px;
+    }
+}
+

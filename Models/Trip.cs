@@ -2,7 +2,7 @@ namespace BiletRezervasyonSistemi.Models;
 // Otobüs seferi veri modeli
 public class Trip
 {
-    public string Id { get; set; } = string.Empty;
+    public int Id { get; set; } // API'den int olarak geliyor
     public string Firma { get; set; } = string.Empty;
     public string KalkisSehri { get; set; } = string.Empty;
     public string VarisSehri { get; set; } = string.Empty;
