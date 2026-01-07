@@ -185,7 +185,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3177),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4215),
                             Firma = "Kamil Koç",
                             Fiyat = 450m,
                             KalkisSehri = "İstanbul",
@@ -197,7 +197,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 2,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3180),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4219),
                             Firma = "Metro Turizm",
                             Fiyat = 380m,
                             KalkisSehri = "İzmir",
@@ -209,7 +209,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 3,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3182),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4222),
                             Firma = "Pamukkale Turizm",
                             Fiyat = 520m,
                             KalkisSehri = "Ankara",
@@ -221,7 +221,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 4,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3184),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4225),
                             Firma = "Lüks Artvin",
                             Fiyat = 580m,
                             KalkisSehri = "Trabzon",
@@ -233,7 +233,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 5,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3186),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4228),
                             Firma = "Nilüfer Turizm",
                             Fiyat = 320m,
                             KalkisSehri = "Bursa",
@@ -245,7 +245,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 6,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3188),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4232),
                             Firma = "Varan Turizm",
                             Fiyat = 480m,
                             KalkisSehri = "İstanbul",
@@ -257,7 +257,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 7,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3190),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4235),
                             Firma = "Alpar Turizm",
                             Fiyat = 420m,
                             KalkisSehri = "Ankara",
@@ -269,7 +269,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 8,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3192),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4238),
                             Firma = "Ben Turizm",
                             Fiyat = 550m,
                             KalkisSehri = "Adana",
@@ -281,7 +281,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 9,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3194),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4241),
                             Firma = "Özkaymak Turizm",
                             Fiyat = 380m,
                             KalkisSehri = "Samsun",
@@ -293,7 +293,7 @@ namespace BiletRezervasyonSistemi.API.Migrations
                         new
                         {
                             Id = 10,
-                            CreatedDate = new DateTime(2025, 12, 27, 16, 31, 5, 83, DateTimeKind.Local).AddTicks(3228),
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4245),
                             Firma = "Kamil Koç",
                             Fiyat = 450m,
                             KalkisSehri = "Antalya",
@@ -301,6 +301,486 @@ namespace BiletRezervasyonSistemi.API.Migrations
                             KoltukSayisi = 36,
                             OtobusTipi = "2+1",
                             VarisSehri = "İzmir"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4248),
+                            Firma = "Kamil Koç",
+                            Fiyat = 450m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 7, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4251),
+                            Firma = "Metro Turizm",
+                            Fiyat = 420m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 7, 9, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "İzmir"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4254),
+                            Firma = "Pamukkale Turizm",
+                            Fiyat = 520m,
+                            KalkisSehri = "Ankara",
+                            KalkisZamani = new DateTime(2026, 1, 7, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Antalya"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4257),
+                            Firma = "Varan Turizm",
+                            Fiyat = 280m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 7, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Bursa"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4261),
+                            Firma = "Lüks Artvin",
+                            Fiyat = 410m,
+                            KalkisSehri = "İzmir",
+                            KalkisZamani = new DateTime(2026, 1, 7, 13, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4264),
+                            Firma = "Nilüfer Turizm",
+                            Fiyat = 480m,
+                            KalkisSehri = "Bursa",
+                            KalkisZamani = new DateTime(2026, 1, 7, 15, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Antalya"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4267),
+                            Firma = "Alpar Turizm",
+                            Fiyat = 450m,
+                            KalkisSehri = "Ankara",
+                            KalkisZamani = new DateTime(2026, 1, 7, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4270),
+                            Firma = "Ben Turizm",
+                            Fiyat = 380m,
+                            KalkisSehri = "Adana",
+                            KalkisZamani = new DateTime(2026, 1, 7, 19, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4273),
+                            Firma = "Özkaymak Turizm",
+                            Fiyat = 580m,
+                            KalkisSehri = "Trabzon",
+                            KalkisZamani = new DateTime(2026, 1, 7, 20, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4276),
+                            Firma = "Metro Turizm",
+                            Fiyat = 550m,
+                            KalkisSehri = "Antalya",
+                            KalkisZamani = new DateTime(2026, 1, 7, 22, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4279),
+                            Firma = "Kamil Koç",
+                            Fiyat = 450m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 8, 7, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4283),
+                            Firma = "Pamukkale Turizm",
+                            Fiyat = 420m,
+                            KalkisSehri = "İzmir",
+                            KalkisZamani = new DateTime(2026, 1, 8, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4286),
+                            Firma = "Varan Turizm",
+                            Fiyat = 420m,
+                            KalkisSehri = "Ankara",
+                            KalkisZamani = new DateTime(2026, 1, 8, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İzmir"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4289),
+                            Firma = "Metro Turizm",
+                            Fiyat = 280m,
+                            KalkisSehri = "Bursa",
+                            KalkisZamani = new DateTime(2026, 1, 8, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4292),
+                            Firma = "Lüks Artvin",
+                            Fiyat = 550m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 8, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Antalya"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4296),
+                            Firma = "Nilüfer Turizm",
+                            Fiyat = 380m,
+                            KalkisSehri = "Samsun",
+                            KalkisZamani = new DateTime(2026, 1, 8, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4299),
+                            Firma = "Alpar Turizm",
+                            Fiyat = 480m,
+                            KalkisSehri = "Konya",
+                            KalkisZamani = new DateTime(2026, 1, 8, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4302),
+                            Firma = "Ben Turizm",
+                            Fiyat = 520m,
+                            KalkisSehri = "Ankara",
+                            KalkisZamani = new DateTime(2026, 1, 8, 19, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Antalya"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4305),
+                            Firma = "Özkaymak Turizm",
+                            Fiyat = 320m,
+                            KalkisSehri = "İzmir",
+                            KalkisZamani = new DateTime(2026, 1, 8, 21, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Bursa"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4308),
+                            Firma = "Kamil Koç",
+                            Fiyat = 550m,
+                            KalkisSehri = "Adana",
+                            KalkisZamani = new DateTime(2026, 1, 8, 23, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4311),
+                            Firma = "Metro Turizm",
+                            Fiyat = 450m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 9, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4314),
+                            Firma = "Pamukkale Turizm",
+                            Fiyat = 420m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 9, 9, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İzmir"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4317),
+                            Firma = "Varan Turizm",
+                            Fiyat = 350m,
+                            KalkisSehri = "Ankara",
+                            KalkisZamani = new DateTime(2026, 1, 9, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Bursa"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4321),
+                            Firma = "Kamil Koç",
+                            Fiyat = 480m,
+                            KalkisSehri = "İzmir",
+                            KalkisZamani = new DateTime(2026, 1, 9, 13, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Antalya"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4324),
+                            Firma = "Lüks Artvin",
+                            Fiyat = 350m,
+                            KalkisSehri = "Bursa",
+                            KalkisZamani = new DateTime(2026, 1, 9, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4327),
+                            Firma = "Nilüfer Turizm",
+                            Fiyat = 550m,
+                            KalkisSehri = "Antalya",
+                            KalkisZamani = new DateTime(2026, 1, 9, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4330),
+                            Firma = "Alpar Turizm",
+                            Fiyat = 580m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 9, 19, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Trabzon"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4333),
+                            Firma = "Ben Turizm",
+                            Fiyat = 450m,
+                            KalkisSehri = "Ankara",
+                            KalkisZamani = new DateTime(2026, 1, 9, 20, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4336),
+                            Firma = "Özkaymak Turizm",
+                            Fiyat = 380m,
+                            KalkisSehri = "Konya",
+                            KalkisZamani = new DateTime(2026, 1, 9, 22, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4339),
+                            Firma = "Metro Turizm",
+                            Fiyat = 520m,
+                            KalkisSehri = "Samsun",
+                            KalkisZamani = new DateTime(2026, 1, 9, 23, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4343),
+                            Firma = "Kamil Koç",
+                            Fiyat = 420m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 10, 7, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "İzmir"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4346),
+                            Firma = "Pamukkale Turizm",
+                            Fiyat = 450m,
+                            KalkisSehri = "Ankara",
+                            KalkisZamani = new DateTime(2026, 1, 10, 8, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "İstanbul"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4349),
+                            Firma = "Varan Turizm",
+                            Fiyat = 410m,
+                            KalkisSehri = "İzmir",
+                            KalkisZamani = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4352),
+                            Firma = "Metro Turizm",
+                            Fiyat = 480m,
+                            KalkisSehri = "Bursa",
+                            KalkisZamani = new DateTime(2026, 1, 10, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Antalya"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4355),
+                            Firma = "Lüks Artvin",
+                            Fiyat = 520m,
+                            KalkisSehri = "Antalya",
+                            KalkisZamani = new DateTime(2026, 1, 10, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4394),
+                            Firma = "Nilüfer Turizm",
+                            Fiyat = 280m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 10, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "Bursa"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4398),
+                            Firma = "Alpar Turizm",
+                            Fiyat = 550m,
+                            KalkisSehri = "Trabzon",
+                            KalkisZamani = new DateTime(2026, 1, 10, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Ankara"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4401),
+                            Firma = "Ben Turizm",
+                            Fiyat = 550m,
+                            KalkisSehri = "İstanbul",
+                            KalkisZamani = new DateTime(2026, 1, 10, 20, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Antalya"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4404),
+                            Firma = "Özkaymak Turizm",
+                            Fiyat = 420m,
+                            KalkisSehri = "Ankara",
+                            KalkisZamani = new DateTime(2026, 1, 10, 21, 30, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 40,
+                            OtobusTipi = "2+2",
+                            VarisSehri = "İzmir"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            CreatedDate = new DateTime(2026, 1, 7, 0, 36, 17, 675, DateTimeKind.Local).AddTicks(4407),
+                            Firma = "Kamil Koç",
+                            Fiyat = 380m,
+                            KalkisSehri = "Adana",
+                            KalkisZamani = new DateTime(2026, 1, 10, 23, 0, 0, 0, DateTimeKind.Unspecified),
+                            KoltukSayisi = 36,
+                            OtobusTipi = "2+1",
+                            VarisSehri = "Ankara"
                         });
                 });
 
