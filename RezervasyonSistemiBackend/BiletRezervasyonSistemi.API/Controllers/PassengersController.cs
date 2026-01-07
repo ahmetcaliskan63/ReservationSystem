@@ -18,11 +18,6 @@ public class PassengersController : ControllerBase
     {
         _context = context;
     }
-
-    // GET: api/passengers
-    /// <summary>
-    /// Tüm yolcuları listeler
-    /// </summary>
     [HttpGet]
     public async Task<ActionResult<IEnumerable<PassengerDto>>> GetPassengers()
     {
@@ -41,10 +36,6 @@ public class PassengersController : ControllerBase
         return Ok(passengers);
     }
 
-    // GET: api/passengers/5
-    /// <summary>
-    /// Belirli bir yolcuyu getirir
-    /// </summary>
     [HttpGet("{id}")]
     public async Task<ActionResult<PassengerDto>> GetPassenger(int id)
     {
