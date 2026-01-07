@@ -6,7 +6,7 @@ namespace BiletRezervasyonSistemi.Services;
 public class ReservationStateService
 {
     private readonly ILocalStorageService _localStorage;
-    private readonly HttpClient _httpClient;
+    private readonly IHttpClientFactory _clientFactory;
     private const string SELECTED_TRIP_KEY = "selectedTrip";
     private const string SELECTED_SEATS_KEY = "selectedSeats";
     private const string PASSENGER_KEY = "passenger";
@@ -20,10 +20,10 @@ public class ReservationStateService
 
     public event Action? StateChanged;
 
-    public ReservationStateService(ILocalStorageService localStorage, HttpClient httpClient)
+    public ReservationStateService(ILocalStorageService localStorage, IHttpClientFactory clientFactory)
     {
         _localStorage = localStorage;
-        _httpClient = httpClient;
+        _clientFactory = clientFactory;
     }
 
     // Seçilen Sefer
@@ -153,8 +153,11 @@ public class ReservationStateService
     {
         try
         {
+            // Backend API client'ını oluştur
+            var client = _clientFactory.CreateClient("BackendApi");
+
             // Backend API'den müsait koltukları çek
-            var availableSeats = await _httpClient.GetFromJsonAsync<List<int>>($"api/trips/{tripId}/available-seats");
+            var availableSeats = await client.GetFromJsonAsync<List<int>>($"api/trips/{tripId}/available-seats");
             
             if (availableSeats == null || !availableSeats.Any())
                 return new List<int>();
@@ -206,8 +209,11 @@ public class ReservationStateService
                 }).ToList()
             };
 
+            // Backend API client'ını oluştur
+            var client = _clientFactory.CreateClient("BackendApi");
+
             // API'ye POST isteği gönder
-            var response = await _httpClient.PostAsJsonAsync("api/reservations", reservationDto);
+            var response = await client.PostAsJsonAsync("api/reservations", reservationDto);
             
             if (response.IsSuccessStatusCode)
             {
